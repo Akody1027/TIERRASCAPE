@@ -6535,20 +6535,24 @@
             syncSelectedServices();
 
             var formData = new FormData(inquiryForm);
-            var encoded = new URLSearchParams(formData).toString();
+            var params = new URLSearchParams();
+            formData.forEach(function (value, key) {
+              params.set(key, value);
+            });
+            params.set("form-name", "project-inquiry");
 
             if (submitBtn) {
               submitBtn.disabled = true;
               submitBtn.style.opacity = "0.7";
             }
 
-            fetch("/", {
+            fetch(window.location.pathname || "/", {
               method: "POST",
               headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: encoded,
+              body: params.toString(),
             })
               .then(function (res) {
-                if (!res.ok) throw new Error("Submission failed");
+                if (!res.ok) throw new Error("HTTP " + res.status);
                 inquiryForm.reset();
                 serviceChips.forEach(function (c, i) {
                   c.classList.toggle("is-selected", i === 0);
@@ -6559,7 +6563,8 @@
                   false
                 );
               })
-              .catch(function () {
+              .catch(function (err) {
+                console.error("Form submission error:", err);
                 if (window.location.protocol === "file:") {
                   showToast(
                     "Preview mode detected. Deploy this file to Netlify and your form submissions will route live automatically.",
@@ -6572,6 +6577,7 @@
                   );
                 }
               })
+
               .finally(function () {
                 if (submitBtn) {
                   submitBtn.disabled = false;
