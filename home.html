@@ -18,7 +18,7 @@
       name="keywords"
       content="West Omaha landscaping, Omaha hardscaping, retaining walls Omaha, outdoor living West Omaha, architectural landscape lighting, grounds maintenance, commercial snow removal Omaha, Council Bluffs landscaping, Lincoln NE landscaping"
     />
-    <meta name="robots" content="index, follow" /> 
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#050605" />
     <link rel="canonical" href="https://tierrascape.com/" />
 
@@ -1479,29 +1479,30 @@
       /* ==========================================================================
        9. Semi-Transparent Ambient Background Image Carousel (Behind Parallax)
        ========================================================================== */
+
       .ambient-carousel-layer {
         position: absolute;
         inset: 0;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        padding: 6vh 0;
-        gap: 4vh;
-        opacity: 0.14;
+        justify-content: flex-start;
+        padding: calc(var(--header-height) + 2.75rem) 0 2rem;
+        gap: 1.15rem;
+        opacity: 0.15;
         pointer-events: none;
         overflow: hidden;
         mask-image: linear-gradient(
           180deg,
           transparent 0%,
-          black 16%,
-          black 84%,
+          black 10%,
+          black 88%,
           transparent 100%
         );
         -webkit-mask-image: linear-gradient(
           180deg,
           transparent 0%,
-          black 16%,
-          black 84%,
+          black 10%,
+          black 88%,
           transparent 100%
         );
         will-change: transform;
@@ -1510,18 +1511,19 @@
       .ambient-carousel-row {
         display: flex;
         width: max-content;
-        gap: 1.5rem;
+        gap: 1.25rem;
         will-change: transform;
       }
 
       .ambient-carousel-tile {
-        width: clamp(240px, 24vw, 380px);
-        height: clamp(140px, 16vh, 210px);
+        width: clamp(230px, 24vw, 370px);
+        height: clamp(135px, 16vh, 200px);
         border-radius: var(--radius-md);
         overflow: hidden;
+        background: rgba(14, 22, 14, 0.72);
         border: 1px solid rgba(132, 204, 22, 0.2);
         flex-shrink: 0;
-        filter: saturate(0.45) contrast(1.08);
+        filter: saturate(0.5) contrast(1.06);
       }
 
       .ambient-carousel-tile img {
@@ -1529,6 +1531,12 @@
         height: 100%;
         object-fit: cover;
         display: block;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+      }
+
+      .ambient-carousel-tile img.is-loaded {
+        opacity: 1;
       }
 
       /* ==========================================================================
@@ -1889,15 +1897,51 @@
       /* ==========================================================================
        12. Reverse-Direction Horizontal Parallax Image Gallery
        ========================================================================== */
+
       .reverse-scroll-section {
         position: relative;
         height: 410vh;
         z-index: 3;
         border-top: 1px solid var(--border-subtle);
+        --p-card-w: min(88vw, 760px);
+      }
+
+      .p-gallery-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .p-nav-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(13, 18, 13, 0.85);
+        border: 1px solid var(--green-border);
+        color: var(--text-white);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: border-color 0.25s ease, background-color 0.25s ease,
+          color 0.25s ease, transform 0.2s ease;
+      }
+
+      .p-nav-btn:hover {
+        border-color: var(--green-bright);
+        background: rgba(118, 184, 42, 0.18);
+        color: var(--green-bright);
+        transform: scale(1.06);
+      }
+
+      .p-nav-btn svg {
+        width: 16px;
+        height: 16px;
       }
 
       .p-track-stage {
         flex: 1;
+        min-height: 0;
         display: flex;
         align-items: center;
         width: 100%;
@@ -1907,28 +1951,30 @@
       .p-track {
         display: flex;
         flex-direction: row-reverse;
-        align-items: stretch;
+        align-items: center;
         gap: clamp(1.25rem, 3vw, 2.4rem);
-        padding: 0 max(1.5rem, calc((100vw - 1180px) / 2 + 1.5rem));
+        padding: 0 calc((100vw - var(--p-card-w)) / 2);
         will-change: transform;
       }
 
       .p-card {
         position: relative;
         flex: 0 0 auto;
-        width: clamp(310px, 72vw, 660px);
-        min-height: clamp(390px, 56vh, 480px);
+        width: var(--p-card-w);
+        height: min(64vh, 520px);
+        max-height: calc(100vh - 230px);
+        min-height: 320px;
         border-radius: var(--radius-lg);
         background: linear-gradient(
           155deg,
-          rgba(14, 20, 14, 0.88) 0%,
+          rgba(14, 20, 14, 0.9) 0%,
           rgba(7, 10, 7, 0.96) 100%
         );
         border: 1px solid var(--border-subtle);
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        cursor: pointer;
+        cursor: default;
         --mouse-x: 50%;
         --mouse-y: 50%;
         transition: border-color 0.35s ease, box-shadow 0.35s ease;
@@ -1941,7 +1987,7 @@
         inset: 0;
         background: radial-gradient(
           460px circle at var(--mouse-x) var(--mouse-y),
-          rgba(132, 204, 22, 0.16),
+          rgba(132, 204, 22, 0.14),
           transparent 62%
         );
         opacity: 0;
@@ -1951,9 +1997,9 @@
       }
 
       .p-card:hover {
-        border-color: var(--green-bright);
-        box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72),
-          0 0 40px rgba(118, 184, 42, 0.12);
+        border-color: var(--green-border);
+        box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68),
+          0 0 36px rgba(118, 184, 42, 0.1);
       }
 
       .p-card:hover::before {
@@ -1962,68 +2008,38 @@
 
       .p-card-media {
         position: relative;
-        height: 58%;
-        min-height: 220px;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #050705;
+        padding: 0.65rem;
         overflow: hidden;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
 
       .p-card-img {
-        width: 118%;
+        width: 100%;
         height: 100%;
-        margin-left: -9%;
-        object-fit: cover;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 12px;
         display: block;
-        will-change: transform;
-        transition: filter 0.35s ease;
+        opacity: 0;
+        transition: opacity 0.4s ease;
       }
 
-      .p-card:hover .p-card-img {
-        filter: brightness(1.08);
-      }
-
-      .p-card-media-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(5, 6, 5, 0.12) 0%,
-          rgba(5, 6, 5, 0.72) 100%
-        );
-        pointer-events: none;
-      }
-
-      .p-card-expand-pill {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.4rem 0.85rem;
-        border-radius: var(--radius-pill);
-        background: rgba(5, 6, 5, 0.78);
-        border: 1px solid var(--green-border);
-        color: var(--green-bright);
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        backdrop-filter: blur(8px);
-        z-index: 2;
-      }
-
-      .p-card-expand-pill svg {
-        width: 13px;
-        height: 13px;
+      .p-card-img.is-loaded {
+        opacity: 1;
       }
 
       .p-card-bg-index {
         position: absolute;
-        bottom: 0.15em;
-        right: 0.12em;
+        bottom: 0.08em;
+        right: 0.1em;
         font-family: var(--font-display);
-        font-size: clamp(5.5rem, 11vw, 8.5rem);
+        font-size: clamp(4.5rem, 9vw, 7rem);
         font-weight: 900;
         line-height: 1;
         color: transparent;
@@ -2037,37 +2053,36 @@
       .p-card-content {
         position: relative;
         z-index: 2;
-        padding: 1.45rem 1.75rem 1.65rem;
-        flex: 1;
+        flex: 0 0 auto;
+        padding: 1rem 1.45rem 1.2rem;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 0.7rem;
+        gap: 0.35rem;
       }
 
       .p-card-meta {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
+        gap: 0.65rem;
         flex-wrap: wrap;
       }
 
       .p-card-loc {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 700;
-        letter-spacing: 0.18em;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--green-bright);
       }
 
       .p-card-cat {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         font-weight: 600;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--text-silver);
-        padding: 0.25rem 0.65rem;
+        padding: 0.22rem 0.6rem;
         border-radius: var(--radius-pill);
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.09);
@@ -2075,16 +2090,20 @@
 
       .p-card-title {
         font-family: var(--font-display);
-        font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+        font-size: clamp(1.15rem, 2.1vw, 1.55rem);
         font-weight: 800;
         color: var(--text-white);
         line-height: 1.15;
       }
 
       .p-card-desc {
-        font-size: 0.9rem;
+        font-size: 0.86rem;
         color: var(--text-muted);
-        max-width: 92%;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
 
       .p-progress-fill {
@@ -2205,6 +2224,48 @@
       }
 
       /* Custom Photo-Thumbnail Map Markers */
+
+      #project-map.leaflet-touch-zoom:not(.leaflet-touch-drag) {
+        touch-action: pan-y !important;
+      }
+
+      #project-map.is-two-finger {
+        touch-action: none !important;
+      }
+
+      .map-gesture-hint {
+        position: absolute;
+        inset: 0;
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(5, 6, 5, 0.56);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+
+      .map-gesture-hint.is-visible {
+        opacity: 1;
+      }
+
+      .map-gesture-hint span {
+        padding: 0.7rem 1.35rem;
+        border-radius: var(--radius-pill);
+        background: rgba(8, 12, 8, 0.94);
+        border: 1px solid var(--green-bright);
+        color: var(--text-white);
+        font-family: var(--font-display);
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      }
+
       .ts-map-pin-wrapper {
         background: transparent;
         border: none;
@@ -2212,16 +2273,13 @@
 
       .ts-map-pin {
         position: relative;
-        width: 48px;
-        height: 48px;
+        width: 50px;
+        height: 50px;
         border-radius: 50%;
-        padding: 2.5px;
-        background: linear-gradient(
-          135deg,
-          var(--green-bright),
-          var(--green-deep)
-        );
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.78),
+        padding: 0;
+        border: 2.5px solid var(--green-bright);
+        background: #0b120b;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8),
           0 0 16px rgba(132, 204, 22, 0.5);
         transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
           box-shadow 0.25s ease;
@@ -2232,7 +2290,7 @@
         content: "";
         position: absolute;
         left: 50%;
-        bottom: -7px;
+        bottom: -9px;
         transform: translateX(-50%);
         width: 0;
         height: 0;
@@ -2242,18 +2300,33 @@
       }
 
       .ts-map-pin:hover {
-        transform: scale(1.18) translateY(-4px);
+        transform: scale(1.16) translateY(-4px);
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85),
           0 0 26px rgba(132, 204, 22, 0.85);
       }
 
-      .ts-map-pin img {
+      .ts-map-pin-frame {
+        display: block;
         width: 100%;
         height: 100%;
         border-radius: 50%;
-        object-fit: cover;
-        display: block;
-        border: 1.5px solid #050605;
+        overflow: hidden;
+        background: #0b120b;
+      }
+
+      .ts-map-pin-frame img {
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 100% !important;
+        min-height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        display: block !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
 
       .leaflet-tooltip.ts-map-tooltip {
@@ -4091,10 +4164,48 @@
                   <line x1="19" y1="12" x2="5" y2="12"></line>
                   <polyline points="12 19 5 12 12 5"></polyline>
                 </svg>
-                <span>Scroll to glide left — Click any photo</span>
+                <span>Scroll or use arrows — Gallery Viewer</span>
               </span>
-              <div class="h-counter" aria-live="polite">
-                <span id="p-slide-current">01</span> / 06
+              <div class="p-gallery-controls">
+                <button
+                  type="button"
+                  class="p-nav-btn"
+                  id="p-nav-prev"
+                  aria-label="Previous project photo"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <div class="h-counter" aria-live="polite">
+                  <span id="p-slide-current">01</span> / 06
+                </div>
+                <button
+                  type="button"
+                  class="p-nav-btn"
+                  id="p-nav-next"
+                  aria-label="Next project photo"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -4170,12 +4281,21 @@
               id="project-map"
               aria-label="Interactive map of completed Tierrascape Landscaping projects"
             ></div>
+            <div
+              class="map-gesture-hint"
+              id="map-gesture-hint"
+              aria-hidden="true"
+            >
+              <span>Use two fingers to move the map</span>
+            </div>
             <div class="map-caption-bar">
               <span class="map-legend-dot"
-                >Click any circular photo pin on the map to expand full project
-                details</span
+                >Tap or click any photo pin to expand project details</span
               >
-              <span>Hover for location &amp; scope — Zoom or drag freely</span>
+              <span
+                >Mobile: use two fingers to pan &amp; zoom • Area view
+                only</span
+              >
             </div>
           </div>
         </div>
@@ -5521,324 +5641,345 @@
         /* ----------------------------------------------------------------------
          2. Master Project Data Array (Swap `image: ''` with your uploaded photos)
          ---------------------------------------------------------------------- */
-        
-        
-        
+
         var PROJECT_IMAGES = [
-        'Ls1.jpg',
-        'Ls2.jpg',
-        'Ls3.jpg',
-        'Ls4.jpg',
-        'Ls5.jpg',
-        'Ls6.jpg',
-        'Ls7.jpg',
-        'Ls8.jpg',
-        'Ls10.jpg',
-        'Ls11.jpg',
-        'Ls12.jpg',
-        'Ls13.jpg',
-        'Ls14.jpg',
-        'Ls15.jpg',
-        'Ls16.jpg',
-        'Ls17.jpg'
-      ];
+          "Ls1.jpg",
+          "Ls2.jpg",
+          "Ls3.jpg",
+          "Ls4.jpg",
+          "Ls5.jpg",
+          "Ls6.jpg",
+          "Ls7.jpg",
+          "Ls8.jpg",
+          "Ls10.jpg",
+          "Ls11.jpg",
+          "Ls12.jpg",
+          "Ls13.jpg",
+          "Ls14.jpg",
+          "Ls15.jpg",
+          "Ls16.jpg",
+          "Ls17.jpg",
+        ];
 
-      function shuffleArray(list) {
-        var copy = list.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var temp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = temp;
-        }
-        return copy;
-      }
-
-      var PROJECTS_DATA = [
-        {
-          id: 1,
-          featured: true,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Elkhorn — West Omaha, NE',
-          category: 'Outdoor Living & Patios',
-          serviceChip: 'Outdoor Living & Patios',
-          title: 'Limestone Patio & Sunken Fire Pit',
-          desc: 'Custom multi-level natural limestone entertaining patio with integrated boulder seating wall, gas fire feature, and perimeter lighting.',
-          lat: 41.2861,
-          lng: -96.2353,
-          accent: '#84cc16',
-          image: ''
-        },
-        {
-          id: 2,
-          featured: true,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Bennington — West Omaha, NE',
-          category: 'Hardscaping & Retaining Walls',
-          serviceChip: 'Hardscaping & Retaining Walls',
-          title: 'Tiered Retaining Wall & Stone Steps',
-          desc: 'Structural segmental retaining wall engineered for severe grade change with illuminated limestone stair treads and subsurface French drains.',
-          lat: 41.3636,
-          lng: -96.1581,
-          accent: '#76b82a',
-          image: ''
-        },
-        {
-          id: 3,
-          featured: true,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Pacific Springs — West Omaha, NE',
-          category: 'Outdoor Living & Patios',
-          serviceChip: 'Outdoor Living & Patios',
-          title: 'Architectural Outdoor Kitchen & Pergola',
-          desc: 'Full granite-counter grilling pavilion, cedar-trimmed shade pergola, and warm low-voltage evening ambiance overlooking private turf.',
-          lat: 41.2485,
-          lng: -96.1912,
-          accent: '#a3e635',
-          image: ''
-        },
-        {
-          id: 4,
-          featured: true,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Village Pointe — West Omaha, NE',
-          category: 'Architectural Lighting',
-          serviceChip: 'Architectural Lighting',
-          title: 'Brass Pathway & Canopy Uplighting',
-          desc: 'Nocturnal lighting architecture highlighting mature oaks, limestone facade stonework, and subtle driveway entry pillars.',
-          lat: 41.2602,
-          lng: -96.1835,
-          accent: '#84cc16',
-          image: ''
-        },
-        {
-          id: 5,
-          featured: false,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Regency — West Omaha, NE',
-          category: 'Landscape Design',
-          serviceChip: 'Landscape Design',
-          title: 'Estate Front Entry & Native Planting',
-          desc: 'Complete front-yard architectural redesign featuring sculpted ornamental grasses, perennial borders, and natural stone edging.',
-          lat: 41.2554,
-          lng: -96.0715,
-          accent: '#76b82a',
-          image: ''
-        },
-        {
-          id: 6,
-          featured: false,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Millard — West Omaha, NE',
-          category: 'Hardscaping & Retaining Walls',
-          serviceChip: 'Hardscaping & Retaining Walls',
-          title: 'Boulder Outcroppings & Drainage System',
-          desc: 'Natural Nebraska moss rock outcroppings paired with dry creek bed stormwater management and newly graded fescue turf.',
-          lat: 41.2033,
-          lng: -96.1268,
-          accent: '#84cc16',
-          image: ''
-        },
-        {
-          id: 7,
-          featured: false,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Gretna — Southwest Metro, NE',
-          category: 'Grounds Maintenance',
-          serviceChip: 'Grounds Maintenance',
-          title: 'Full Acreage Design & Four-Season Care',
-          desc: 'Comprehensive estate grounds stewardship combining privacy evergreens, clean mulched beds, and priority winter snow clearing.',
-          lat: 41.1403,
-          lng: -96.2397,
-          accent: '#a3e635',
-          image: ''
-        },
-        {
-          id: 8,
-          featured: true,
-          region: 'omaha',
-          areaLabel: 'Omaha Metro',
-          location: 'Dundee — Midtown Omaha, NE',
-          category: 'Hardscaping & Retaining Walls',
-          serviceChip: 'Hardscaping & Retaining Walls',
-          title: 'Historic Stone Walkway & Courtyard',
-          desc: 'Precision-cut natural stone courtyard and front entry steps honoring classic Dundee residential architecture.',
-          lat: 41.2645,
-          lng: -95.9922,
-          accent: '#76b82a',
-          image: ''
-        },
-        {
-          id: 9,
-          featured: false,
-          region: 'omaha',
-          areaLabel: 'Omaha Metro',
-          location: 'Papillion, NE',
-          category: 'Outdoor Living & Patios',
-          serviceChip: 'Outdoor Living & Patios',
-          title: 'Backyard Paver Terrace & Seating Wall',
-          desc: 'Clean architectural paver patio framed by curved stone seat walls, decorative grasses, and soft under-cap step lights.',
-          lat: 41.1544,
-          lng: -96.0422,
-          accent: '#84cc16',
-          image: ''
-        },
-        {
-          id: 10,
-          featured: true,
-          region: 'council-bluffs',
-          areaLabel: 'Council Bluffs',
-          location: 'Council Bluffs, IA',
-          category: 'Snow Removal & Ice Management',
-          serviceChip: 'Snow Removal & Ice Management',
-          title: 'Commercial Grounds & Winter Snow Fleet',
-          desc: 'Year-round commercial campus turf management backed by 24/7 storm-event snow plowing, walkway clearing, and lot de-icing.',
-          lat: 41.2619,
-          lng: -95.8608,
-          accent: '#a3e635',
-          image: ''
-        },
-        {
-          id: 11,
-          featured: false,
-          region: 'lincoln',
-          areaLabel: 'Lincoln',
-          location: 'Wilderness Ridge — Lincoln, NE',
-          category: 'Outdoor Living & Patios',
-          serviceChip: 'Outdoor Living & Patios',
-          title: 'Luxury Stone Fireplace & Patio Lounge',
-          desc: 'Custom outdoor fireplace focal point with expanded dining terrace, built-in lighting, and evergreen privacy screening.',
-          lat: 40.7289,
-          lng: -96.7014,
-          accent: '#84cc16',
-          image: ''
-        },
-        {
-          id: 12,
-          featured: false,
-          region: 'lincoln',
-          areaLabel: 'Lincoln',
-          location: 'Fallbrook — Lincoln, NE',
-          category: 'Landscape Design',
-          serviceChip: 'Landscape Design',
-          title: 'Modern Pavers & Architectural Lighting',
-          desc: 'Sleek geometric concrete paver walkways paired with minimalist river rock beds, ornamental maples, and dusk lighting.',
-          lat: 40.8692,
-          lng: -96.7278,
-          accent: '#76b82a',
-          image: ''
-        },
-        {
-          id: 13,
-          featured: false,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Legacy — West Omaha, NE',
-          category: 'Outdoor Living & Patios',
-          serviceChip: 'Outdoor Living & Patios',
-          title: 'Custom Poolside Pavers & Shade Terrace',
-          desc: 'Slip-resistant architectural pool deck surround with limestone coping, perimeter plantings, and subtle evening accent fixtures.',
-          lat: 41.2368,
-          lng: -96.1852,
-          accent: '#84cc16',
-          image: ''
-        },
-        {
-          id: 14,
-          featured: false,
-          region: 'west-omaha',
-          areaLabel: 'West Omaha',
-          location: 'Waterloo — West Omaha, NE',
-          category: 'Hardscaping & Retaining Walls',
-          serviceChip: 'Hardscaping & Retaining Walls',
-          title: 'Lakeside Boulder Shoreline & Patio',
-          desc: 'Heavy granite shoreline stabilization blended with a multi-tier lakeside entertaining patio and native ornamental grasses.',
-          lat: 41.2872,
-          lng: -96.2856,
-          accent: '#76b82a',
-          image: ''
-        },
-        {
-          id: 15,
-          featured: false,
-          region: 'omaha',
-          areaLabel: 'Omaha Metro',
-          location: 'Aksarben — Omaha, NE',
-          category: 'Architectural Lighting',
-          serviceChip: 'Architectural Lighting',
-          title: 'Evening Walkways & Entry Facade Lighting',
-          desc: 'Warm low-voltage brass architectural illumination framing limestone walkways, front steps, and mature courtyard trees.',
-          lat: 41.2412,
-          lng: -96.0136,
-          accent: '#a3e635',
-          image: ''
-        },
-        {
-          id: 16,
-          featured: false,
-          region: 'council-bluffs',
-          areaLabel: 'Council Bluffs',
-          location: 'Loess Hills — Council Bluffs, IA',
-          category: 'Hardscaping & Retaining Walls',
-          serviceChip: 'Hardscaping & Retaining Walls',
-          title: 'Hillside Terracing & Native Stone Steps',
-          desc: 'Engineered hillside retention system carved into steep bluff elevation with natural stone landings and erosion-control plantings.',
-          lat: 41.2896,
-          lng: -95.8442,
-          accent: '#84cc16',
-          image: ''
-        }
-      ];
-
-      var shuffledMapImages = shuffleArray(PROJECT_IMAGES);
-      PROJECTS_DATA.forEach(function (project, idx) {
-        project.image = shuffledMapImages[idx % shuffledMapImages.length];
-      });
-
-      function getProjectImage(project) {
-        return project.image && project.image.trim() !== ''
-          ? project.image
-          : buildPlaceholderSvg(project.title, project.location, project.accent, project.id);
-      }
-
-      /* ----------------------------------------------------------------------
-         3. Populate Semi-Transparent Ambient Background Carousel
-         ---------------------------------------------------------------------- */
-      var ambientRow1 = document.getElementById('ambient-carousel-row-1');
-      var ambientRow2 = document.getElementById('ambient-carousel-row-2');
-
-      function populateAmbientCarousel() {
-        if (!ambientRow1 || !ambientRow2) return;
-        var bgShuffled = shuffleArray(PROJECT_IMAGES);
-        var row1Imgs = bgShuffled.slice(0, 8);
-        var row2Imgs = bgShuffled.slice(8, 16);
-
-        function buildRowHtml(imgList) {
-          var setHtml = imgList.map(function (src) {
-            return '<div class="ambient-carousel-tile"><img src="' + src + '" alt=""></div>';
-          }).join('');
-          return setHtml + setHtml;
+        function shuffleArray(list) {
+          var copy = list.slice();
+          for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = temp;
+          }
+          return copy;
         }
 
-        ambientRow1.innerHTML = buildRowHtml(row1Imgs);
-        ambientRow2.innerHTML = buildRowHtml(row2Imgs);
-      }
+        var PROJECTS_DATA = [
+          {
+            id: 1,
+            featured: true,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Elkhorn — West Omaha, NE",
+            category: "Outdoor Living & Patios",
+            serviceChip: "Outdoor Living & Patios",
+            title: "Limestone Patio & Sunken Fire Pit",
+            desc: "Custom multi-level natural limestone entertaining patio with integrated boulder seating wall, gas fire feature, and perimeter lighting.",
+            lat: 41.2861,
+            lng: -96.2353,
+            accent: "#84cc16",
+            image: "",
+          },
+          {
+            id: 2,
+            featured: true,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Bennington — West Omaha, NE",
+            category: "Hardscaping & Retaining Walls",
+            serviceChip: "Hardscaping & Retaining Walls",
+            title: "Tiered Retaining Wall & Stone Steps",
+            desc: "Structural segmental retaining wall engineered for severe grade change with illuminated limestone stair treads and subsurface French drains.",
+            lat: 41.3636,
+            lng: -96.1581,
+            accent: "#76b82a",
+            image: "",
+          },
+          {
+            id: 3,
+            featured: true,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Pacific Springs — West Omaha, NE",
+            category: "Outdoor Living & Patios",
+            serviceChip: "Outdoor Living & Patios",
+            title: "Architectural Outdoor Kitchen & Pergola",
+            desc: "Full granite-counter grilling pavilion, cedar-trimmed shade pergola, and warm low-voltage evening ambiance overlooking private turf.",
+            lat: 41.2485,
+            lng: -96.1912,
+            accent: "#a3e635",
+            image: "",
+          },
+          {
+            id: 4,
+            featured: true,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Village Pointe — West Omaha, NE",
+            category: "Architectural Lighting",
+            serviceChip: "Architectural Lighting",
+            title: "Brass Pathway & Canopy Uplighting",
+            desc: "Nocturnal lighting architecture highlighting mature oaks, limestone facade stonework, and subtle driveway entry pillars.",
+            lat: 41.2602,
+            lng: -96.1835,
+            accent: "#84cc16",
+            image: "",
+          },
+          {
+            id: 5,
+            featured: false,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Regency — West Omaha, NE",
+            category: "Landscape Design",
+            serviceChip: "Landscape Design",
+            title: "Estate Front Entry & Native Planting",
+            desc: "Complete front-yard architectural redesign featuring sculpted ornamental grasses, perennial borders, and natural stone edging.",
+            lat: 41.2554,
+            lng: -96.0715,
+            accent: "#76b82a",
+            image: "",
+          },
+          {
+            id: 6,
+            featured: false,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Millard — West Omaha, NE",
+            category: "Hardscaping & Retaining Walls",
+            serviceChip: "Hardscaping & Retaining Walls",
+            title: "Boulder Outcroppings & Drainage System",
+            desc: "Natural Nebraska moss rock outcroppings paired with dry creek bed stormwater management and newly graded fescue turf.",
+            lat: 41.2033,
+            lng: -96.1268,
+            accent: "#84cc16",
+            image: "",
+          },
+          {
+            id: 7,
+            featured: false,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Gretna — Southwest Metro, NE",
+            category: "Grounds Maintenance",
+            serviceChip: "Grounds Maintenance",
+            title: "Full Acreage Design & Four-Season Care",
+            desc: "Comprehensive estate grounds stewardship combining privacy evergreens, clean mulched beds, and priority winter snow clearing.",
+            lat: 41.1403,
+            lng: -96.2397,
+            accent: "#a3e635",
+            image: "",
+          },
+          {
+            id: 8,
+            featured: true,
+            region: "omaha",
+            areaLabel: "Omaha Metro",
+            location: "Dundee — Midtown Omaha, NE",
+            category: "Hardscaping & Retaining Walls",
+            serviceChip: "Hardscaping & Retaining Walls",
+            title: "Historic Stone Walkway & Courtyard",
+            desc: "Precision-cut natural stone courtyard and front entry steps honoring classic Dundee residential architecture.",
+            lat: 41.2645,
+            lng: -95.9922,
+            accent: "#76b82a",
+            image: "",
+          },
+          {
+            id: 9,
+            featured: false,
+            region: "omaha",
+            areaLabel: "Omaha Metro",
+            location: "Papillion, NE",
+            category: "Outdoor Living & Patios",
+            serviceChip: "Outdoor Living & Patios",
+            title: "Backyard Paver Terrace & Seating Wall",
+            desc: "Clean architectural paver patio framed by curved stone seat walls, decorative grasses, and soft under-cap step lights.",
+            lat: 41.1544,
+            lng: -96.0422,
+            accent: "#84cc16",
+            image: "",
+          },
+          {
+            id: 10,
+            featured: true,
+            region: "council-bluffs",
+            areaLabel: "Council Bluffs",
+            location: "Council Bluffs, IA",
+            category: "Snow Removal & Ice Management",
+            serviceChip: "Snow Removal & Ice Management",
+            title: "Commercial Grounds & Winter Snow Fleet",
+            desc: "Year-round commercial campus turf management backed by 24/7 storm-event snow plowing, walkway clearing, and lot de-icing.",
+            lat: 41.2619,
+            lng: -95.8608,
+            accent: "#a3e635",
+            image: "",
+          },
+          {
+            id: 11,
+            featured: false,
+            region: "lincoln",
+            areaLabel: "Lincoln",
+            location: "Wilderness Ridge — Lincoln, NE",
+            category: "Outdoor Living & Patios",
+            serviceChip: "Outdoor Living & Patios",
+            title: "Luxury Stone Fireplace & Patio Lounge",
+            desc: "Custom outdoor fireplace focal point with expanded dining terrace, built-in lighting, and evergreen privacy screening.",
+            lat: 40.7289,
+            lng: -96.7014,
+            accent: "#84cc16",
+            image: "",
+          },
+          {
+            id: 12,
+            featured: false,
+            region: "lincoln",
+            areaLabel: "Lincoln",
+            location: "Fallbrook — Lincoln, NE",
+            category: "Landscape Design",
+            serviceChip: "Landscape Design",
+            title: "Modern Pavers & Architectural Lighting",
+            desc: "Sleek geometric concrete paver walkways paired with minimalist river rock beds, ornamental maples, and dusk lighting.",
+            lat: 40.8692,
+            lng: -96.7278,
+            accent: "#76b82a",
+            image: "",
+          },
+          {
+            id: 13,
+            featured: false,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Legacy — West Omaha, NE",
+            category: "Outdoor Living & Patios",
+            serviceChip: "Outdoor Living & Patios",
+            title: "Custom Poolside Pavers & Shade Terrace",
+            desc: "Slip-resistant architectural pool deck surround with limestone coping, perimeter plantings, and subtle evening accent fixtures.",
+            lat: 41.2368,
+            lng: -96.1852,
+            accent: "#84cc16",
+            image: "",
+          },
+          {
+            id: 14,
+            featured: false,
+            region: "west-omaha",
+            areaLabel: "West Omaha",
+            location: "Waterloo — West Omaha, NE",
+            category: "Hardscaping & Retaining Walls",
+            serviceChip: "Hardscaping & Retaining Walls",
+            title: "Lakeside Boulder Shoreline & Patio",
+            desc: "Heavy granite shoreline stabilization blended with a multi-tier lakeside entertaining patio and native ornamental grasses.",
+            lat: 41.2872,
+            lng: -96.2856,
+            accent: "#76b82a",
+            image: "",
+          },
+          {
+            id: 15,
+            featured: false,
+            region: "omaha",
+            areaLabel: "Omaha Metro",
+            location: "Aksarben — Omaha, NE",
+            category: "Architectural Lighting",
+            serviceChip: "Architectural Lighting",
+            title: "Evening Walkways & Entry Facade Lighting",
+            desc: "Warm low-voltage brass architectural illumination framing limestone walkways, front steps, and mature courtyard trees.",
+            lat: 41.2412,
+            lng: -96.0136,
+            accent: "#a3e635",
+            image: "",
+          },
+          {
+            id: 16,
+            featured: false,
+            region: "council-bluffs",
+            areaLabel: "Council Bluffs",
+            location: "Loess Hills — Council Bluffs, IA",
+            category: "Hardscaping & Retaining Walls",
+            serviceChip: "Hardscaping & Retaining Walls",
+            title: "Hillside Terracing & Native Stone Steps",
+            desc: "Engineered hillside retention system carved into steep bluff elevation with natural stone landings and erosion-control plantings.",
+            lat: 41.2896,
+            lng: -95.8442,
+            accent: "#84cc16",
+            image: "",
+          },
+        ];
 
-      populateAmbientCarousel();
-        
-        
-        
-        
-        
-        
-   
+        var shuffledMapImages = shuffleArray(PROJECT_IMAGES);
+        PROJECTS_DATA.forEach(function (project, idx) {
+          project.image = shuffledMapImages[idx % shuffledMapImages.length];
+        });
+
+        var IS_LIVE_HTTPS =
+          window.location.protocol === "https:" &&
+          window.location.hostname !== "localhost" &&
+          window.location.hostname !== "127.0.0.1";
+
+        function getOptimizedSrc(rawPath, width, height, quality) {
+          if (!rawPath || rawPath.indexOf("data:") === 0) return rawPath;
+          if (!IS_LIVE_HTTPS) return rawPath;
+          var cleanPath = rawPath.charAt(0) === "/" ? rawPath : "/" + rawPath;
+          var params =
+            "url=" +
+            encodeURIComponent(cleanPath) +
+            "&w=" +
+            width +
+            "&q=" +
+            (quality || 72);
+          if (height) {
+            params += "&h=" + height + "&fit=cover";
+          }
+          return "/.netlify/images?" + params;
+        }
+
+        function getProjectImage(project, width, height, quality) {
+          var raw =
+            project.image && project.image.trim() !== ""
+              ? project.image
+              : buildPlaceholderSvg(
+                  project.title,
+                  project.location,
+                  project.accent,
+                  project.id
+                );
+          return width ? getOptimizedSrc(raw, width, height, quality) : raw;
+        }
+
+        function getProjectRawImage(project) {
+          return project.image && project.image.trim() !== ""
+            ? project.image
+            : buildPlaceholderSvg(
+                project.title,
+                project.location,
+                project.accent,
+                project.id
+              );
+        }
+
+        function attachImageFallback(imgEl, fallbackSrc) {
+          if (!imgEl) return;
+          imgEl.addEventListener("load", function () {
+            imgEl.classList.add("is-loaded");
+          });
+          imgEl.addEventListener("error", function () {
+            if (imgEl.getAttribute("data-fb-used") === "1") return;
+            imgEl.setAttribute("data-fb-used", "1");
+            imgEl.src = fallbackSrc;
+          });
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            imgEl.classList.add("is-loaded");
+          }
+        }
 
         /* ----------------------------------------------------------------------
          3. Populate Semi-Transparent Ambient Background Carousel
@@ -5848,30 +5989,42 @@
 
         function populateAmbientCarousel() {
           if (!ambientRow1 || !ambientRow2) return;
-          var row1Items = PROJECTS_DATA.slice(0, 6);
-          var row2Items = PROJECTS_DATA.slice(6, 12);
+          var bgShuffled = shuffleArray(PROJECT_IMAGES);
+          var row1Imgs = bgShuffled.slice(0, 8);
+          var row2Imgs = bgShuffled.slice(8, 16);
 
-          function buildRowHtml(items) {
-            var setHtml = items
-              .map(function (p) {
+          function buildRowHtml(imgList) {
+            var setHtml = imgList
+              .map(function (rawSrc, idx) {
+                var optSrc = getOptimizedSrc(rawSrc, 420, null, 58);
+                var priorityAttr = idx < 4 ? ' fetchpriority="high"' : "";
                 return (
                   '<div class="ambient-carousel-tile"><img src="' +
-                  getProjectImage(p) +
-                  '" alt=""></div>'
+                  optSrc +
+                  '" data-fallback="' +
+                  rawSrc +
+                  '" alt="" decoding="async"' +
+                  priorityAttr +
+                  "></div>"
                 );
               })
               .join("");
             return setHtml + setHtml;
           }
 
-          ambientRow1.innerHTML = buildRowHtml(row1Items);
-          ambientRow2.innerHTML = buildRowHtml(row2Items);
+          ambientRow1.innerHTML = buildRowHtml(row1Imgs);
+          ambientRow2.innerHTML = buildRowHtml(row2Imgs);
+
+          var bgImgs = document.querySelectorAll(".ambient-carousel-tile img");
+          bgImgs.forEach(function (img) {
+            attachImageFallback(img, img.getAttribute("data-fallback"));
+          });
         }
 
         populateAmbientCarousel();
 
         /* ----------------------------------------------------------------------
-         4. Populate Reverse-Direction Horizontal Parallax Gallery
+         4. Populate Reverse-Direction Horizontal Gallery Viewer (No Expand)
          ---------------------------------------------------------------------- */
         var featuredProjects = PROJECTS_DATA.filter(function (p) {
           return p.featured;
@@ -5880,31 +6033,29 @@
         var pSection = document.getElementById("portfolio");
         var pProgressFill = document.getElementById("p-progress-fill");
         var pSlideCurrent = document.getElementById("p-slide-current");
+        var pNavPrev = document.getElementById("p-nav-prev");
+        var pNavNext = document.getElementById("p-nav-next");
 
         if (pTrack) {
           pTrack.innerHTML = featuredProjects
             .map(function (project, idx) {
               var numStr = "0" + (idx + 1);
-              var imgSrc = getProjectImage(project);
+              var rawSrc = getProjectRawImage(project);
+              var optSrc = getProjectImage(project, 1200, null, 78);
               return (
-                '<article class="p-card" tabindex="0" role="button" data-project-id="' +
-                project.id +
-                '" aria-label="Expand project: ' +
-                project.title +
+                '<article class="p-card" data-slide-index="' +
+                idx +
                 '">' +
                 '<div class="p-card-media">' +
                 '<img class="p-card-img" src="' +
-                imgSrc +
+                optSrc +
+                '" data-fallback="' +
+                rawSrc +
                 '" alt="' +
                 project.title +
                 " in " +
                 project.location +
-                '" loading="lazy">' +
-                '<div class="p-card-media-overlay" aria-hidden="true"></div>' +
-                '<span class="p-card-expand-pill">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>' +
-                "<span>Expand</span>" +
-                "</span>" +
+                '" decoding="async">' +
                 "</div>" +
                 '<span class="p-card-bg-index" aria-hidden="true">' +
                 numStr +
@@ -5935,8 +6086,87 @@
         var pImages = document.querySelectorAll(".p-card-img");
         var pBgIndices = document.querySelectorAll(".p-card-bg-index");
 
+        pImages.forEach(function (img) {
+          attachImageFallback(img, img.getAttribute("data-fallback"));
+        });
+
+        /* Gallery Snap-to-Viewport Helper & Prev/Next Controls */
+        var pCurrentSlideIdx = 0;
+        var pIsTouching = false;
+        var pSnapTimer = null;
+
+        function snapToPortfolioSlide(slideIndex) {
+          if (!pSection || !featuredProjects.length) return;
+          var total = featuredProjects.length;
+          var clamped = Math.max(0, Math.min(total - 1, slideIndex));
+          var sectionTop =
+            window.scrollY + pSection.getBoundingClientRect().top;
+          var scrollable = Math.max(
+            1,
+            pSection.offsetHeight - window.innerHeight
+          );
+          var ratio = total > 1 ? clamped / (total - 1) : 0;
+          var targetY = sectionTop + ratio * scrollable;
+          window.scrollTo({
+            top: targetY,
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+          });
+        }
+
+        if (pNavPrev) {
+          pNavPrev.addEventListener("click", function () {
+            snapToPortfolioSlide(pCurrentSlideIdx - 1);
+          });
+        }
+
+        if (pNavNext) {
+          pNavNext.addEventListener("click", function () {
+            snapToPortfolioSlide(pCurrentSlideIdx + 1);
+          });
+        }
+
+        window.addEventListener(
+          "touchstart",
+          function () {
+            pIsTouching = true;
+          },
+          { passive: true }
+        );
+        window.addEventListener(
+          "touchend",
+          function () {
+            pIsTouching = false;
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (prefersReducedMotion || !pSection || !featuredProjects.length)
+              return;
+            if (pSnapTimer) clearTimeout(pSnapTimer);
+            pSnapTimer = setTimeout(function () {
+              if (pIsTouching) return;
+              var rect = pSection.getBoundingClientRect();
+              var scrollable = pSection.offsetHeight - window.innerHeight;
+              if (scrollable <= 0) return;
+              var prog = -rect.top / scrollable;
+              if (prog > 0.02 && prog < 0.98) {
+                var total = featuredProjects.length;
+                var nearest = Math.round(prog * (total - 1));
+                var targetProg = nearest / (total - 1);
+                if (Math.abs(prog - targetProg) > 0.012) {
+                  snapToPortfolioSlide(nearest);
+                }
+              }
+            }, 190);
+          },
+          { passive: true }
+        );
+
         /* ----------------------------------------------------------------------
-         5. Full-Screen Glassmorphic Lightbox Modal
+         5. Full-Screen Glassmorphic Lightbox Modal (Map Pin Expansion)
          ---------------------------------------------------------------------- */
         var lightboxEl = document.getElementById("project-lightbox");
         var lightboxImg = document.getElementById("lightbox-img");
@@ -5955,7 +6185,14 @@
             (index + PROJECTS_DATA.length) % PROJECTS_DATA.length;
           var item = PROJECTS_DATA[activeLightboxIdx];
           if (lightboxImg) {
-            lightboxImg.src = getProjectImage(item);
+            var rawSrc = getProjectRawImage(item);
+            lightboxImg.setAttribute("data-fb-used", "0");
+            lightboxImg.onerror = function () {
+              if (lightboxImg.getAttribute("data-fb-used") === "1") return;
+              lightboxImg.setAttribute("data-fb-used", "1");
+              lightboxImg.src = rawSrc;
+            };
+            lightboxImg.src = getProjectImage(item, 1600, null, 82);
             lightboxImg.alt = item.title + " — " + item.location;
           }
           if (lightboxLoc)
@@ -5981,18 +6218,6 @@
             document.body.style.overflow = "";
           }
         }
-
-        pCards.forEach(function (card) {
-          card.addEventListener("click", function () {
-            openLightboxById(card.getAttribute("data-project-id"));
-          });
-          card.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              openLightboxById(card.getAttribute("data-project-id"));
-            }
-          });
-        });
 
         if (lightboxClose)
           lightboxClose.addEventListener("click", closeLightbox);
@@ -6044,25 +6269,104 @@
         }
 
         /* ----------------------------------------------------------------------
-         6. Interactive Leaflet Dark-Mode Regional Project Map
+         6. Interactive Leaflet Dark-Mode Regional Project Map (Area Zoom + 2-Finger Pan)
          ---------------------------------------------------------------------- */
         var mapEl = document.getElementById("project-map");
+        var mapGestureHint = document.getElementById("map-gesture-hint");
         var mapInstance = null;
         var mapMarkers = [];
+        var hintHideTimer = null;
+
+        function showTwoFingerHint() {
+          if (!mapGestureHint) return;
+          mapGestureHint.classList.add("is-visible");
+          if (hintHideTimer) clearTimeout(hintHideTimer);
+          hintHideTimer = setTimeout(function () {
+            mapGestureHint.classList.remove("is-visible");
+          }, 1350);
+        }
 
         function initProjectMap() {
           if (!mapEl || typeof window.L === "undefined") return;
 
+          var isTouchPrimary =
+            (window.matchMedia &&
+              window.matchMedia("(pointer: coarse)").matches) ||
+            "ontouchstart" in window;
+
           mapInstance = window.L.map("project-map", {
             center: [41.18, -96.22],
             zoom: 9,
+            minZoom: 8,
+            maxZoom: 12,
+            dragging: !isTouchPrimary,
+            touchZoom: true,
+            doubleClickZoom: false,
             scrollWheelZoom: false,
           });
 
           window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: "&copy; OpenStreetMap contributors",
-            maxZoom: 19,
+            maxZoom: 12,
           }).addTo(mapInstance);
+
+          /* Hybrid Desktop Mouse vs. Mobile Two-Finger Pan/Zoom Protection */
+          mapEl.addEventListener(
+            "pointerdown",
+            function (e) {
+              if (!mapInstance) return;
+              if (e.pointerType === "mouse") {
+                mapInstance.dragging.enable();
+              } else if (e.pointerType === "touch") {
+                mapInstance.dragging.disable();
+              }
+            },
+            { passive: true }
+          );
+
+          var singleTouchStartY = 0;
+          var singleTouchStartX = 0;
+
+          mapEl.addEventListener(
+            "touchstart",
+            function (e) {
+              if (e.touches.length >= 2) {
+                mapEl.classList.add("is-two-finger");
+                if (mapGestureHint)
+                  mapGestureHint.classList.remove("is-visible");
+              } else if (e.touches.length === 1) {
+                mapEl.classList.remove("is-two-finger");
+                singleTouchStartX = e.touches[0].clientX;
+                singleTouchStartY = e.touches[0].clientY;
+                if (mapInstance) mapInstance.dragging.disable();
+              }
+            },
+            { passive: true }
+          );
+
+          mapEl.addEventListener(
+            "touchmove",
+            function (e) {
+              if (e.touches.length === 1) {
+                var dx = Math.abs(e.touches[0].clientX - singleTouchStartX);
+                var dy = Math.abs(e.touches[0].clientY - singleTouchStartY);
+                if (dx > 18 && dx > dy * 1.15) {
+                  showTwoFingerHint();
+                }
+              }
+            },
+            { passive: true }
+          );
+
+          mapEl.addEventListener(
+            "touchend",
+            function (e) {
+              if (e.touches.length < 2) {
+                mapEl.classList.remove("is-two-finger");
+              }
+            },
+            { passive: true }
+          );
 
           renderMapPins("all");
         }
@@ -6085,27 +6389,37 @@
           var bounds = [];
 
           visibleProjects.forEach(function (project) {
-            var thumbSrc = getProjectImage(project);
+            var rawSrc = getProjectRawImage(project);
+            var thumbSrc = getProjectImage(project, 128, 128, 70);
             var pinIcon = window.L.divIcon({
               className: "ts-map-pin-wrapper",
               html:
-                '<div class="ts-map-pin"><img src="' +
+                '<div class="ts-map-pin">' +
+                '<span class="ts-map-pin-frame">' +
+                '<img src="' +
                 thumbSrc +
                 '" alt="' +
                 project.title +
-                '"></div>',
-              iconSize: [48, 56],
-              iconAnchor: [24, 54],
+                '" decoding="async">' +
+                "</span>" +
+                "</div>",
+              iconSize: [50, 58],
+              iconAnchor: [25, 56],
             });
 
             var marker = window.L.marker([project.lat, project.lng], {
               icon: pinIcon,
             }).addTo(mapInstance);
+            var markerEl = marker.getElement();
+            if (markerEl) {
+              attachImageFallback(markerEl.querySelector("img"), rawSrc);
+            }
+
             marker.bindTooltip(
               "<strong>" + project.location + "</strong><br>" + project.title,
               {
                 direction: "top",
-                offset: [0, -52],
+                offset: [0, -54],
                 className: "ts-map-tooltip",
               }
             );
@@ -6119,12 +6433,12 @@
           });
 
           if (bounds.length === 1) {
-            mapInstance.flyTo(bounds[0], 13, { duration: 0.9 });
+            mapInstance.flyTo(bounds[0], 11, { duration: 0.85 });
           } else if (bounds.length > 1) {
             mapInstance.flyToBounds(bounds, {
               padding: [55, 55],
-              maxZoom: 12,
-              duration: 0.9,
+              maxZoom: 11,
+              duration: 0.85,
             });
           }
         }
@@ -6369,6 +6683,7 @@
           }
 
           /* B. Reverse-Direction Horizontal Parallax Gallery (Glides Left-to-Right Opposite of #craft) */
+
           if (pSection && pTrack) {
             var pRect = pSection.getBoundingClientRect();
             var pScrollable = pSection.offsetHeight - window.innerHeight;
@@ -6382,7 +6697,7 @@
             pTargetX = pProg * pMaxTranslate;
             pCurrentX = prefersReducedMotion
               ? pTargetX
-              : lerp(pCurrentX, pTargetX, 0.11);
+              : lerp(pCurrentX, pTargetX, 0.12);
 
             var reverseTranslate = -(pMaxTranslate - pCurrentX);
             pTrack.style.transform =
@@ -6392,30 +6707,21 @@
               pProgressFill.style.transform = "scaleX(" + pProg + ")";
             }
 
+            var totalSlides = featuredProjects.length || 6;
+            pCurrentSlideIdx = Math.round(pProg * (totalSlides - 1));
             if (pSlideCurrent) {
-              var totalSlides = featuredProjects.length || 6;
-              var activeSlide = Math.min(
-                totalSlides,
-                Math.floor(pProg * totalSlides) + 1
-              );
+              var activeNum = pCurrentSlideIdx + 1;
               pSlideCurrent.textContent =
-                activeSlide < 10 ? "0" + activeSlide : String(activeSlide);
+                activeNum < 10 ? "0" + activeNum : String(activeNum);
             }
 
             if (!prefersReducedMotion) {
-              var skewVal = clamp((pTargetX - pCurrentX) * 0.015, -3.5, 3.5);
+              var skewVal = clamp((pTargetX - pCurrentX) * 0.012, -2.5, 2.5);
               pCards.forEach(function (card) {
                 card.style.transform = "skewX(" + skewVal.toFixed(2) + "deg)";
               });
-              pImages.forEach(function (img, idx) {
-                var panX = (pProg - idx * 0.16) * -36;
-                img.style.transform =
-                  "translate3d(" +
-                  clamp(panX, -42, 42) +
-                  "px, 0, 0) scale(1.06)";
-              });
               pBgIndices.forEach(function (numEl, idx) {
-                var shift = (pProg - idx * 0.18) * -60;
+                var shift = (pProg - idx * 0.18) * -55;
                 numEl.style.transform = "translate3d(" + shift + "px, 0, 0)";
               });
             }
